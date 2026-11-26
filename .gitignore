@@ -1,0 +1,25 @@
+# Dependências: recriadas com "npm install"
+node_modules/
+
+# Saída do build do Next.js
+.next/
+out/
+build/
+
+# Segredos e variáveis de ambiente
+.env*
+!.env.example
+
+# Logs
+npm-debug.log*
+
+# Arquivos do TypeScript gerados
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
