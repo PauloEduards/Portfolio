@@ -6,9 +6,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "Projects",
-  description: "Selected work and case studies.",
-  path: "/projects",
+  title: "Projetos",
+  description: "Lista de projetos recentes e estudos.",
+  path: "/Projetos",
 });
 
 export default function ProjectsPage(): ReactNode {

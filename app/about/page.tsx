@@ -10,9 +10,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "About",
-  description: "About me, background, and how to get in touch.",
-  path: "/about",
+  title: "Sobre",
+  description: "Sobre mim, histórico e como entrar em contato.",
+  path: "/Sobre",
 });
 
 export default function AboutPage(): ReactNode {

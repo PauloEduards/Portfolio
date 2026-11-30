@@ -95,7 +95,7 @@ export function ContactButton(): ReactNode {
             </motion.span>
           ) : (
             <motion.span
-              key="contact"
+              key="contato"
               layout="position"
               initial={{ opacity: 0, filter: "blur(8px)" }}
               animate={{ opacity: 1, filter: "blur(0px)" }}
@@ -104,7 +104,7 @@ export function ContactButton(): ReactNode {
               className="inline-flex items-center gap-2 whitespace-nowrap"
             >
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Contact</span>
+              <span>Contato</span>
             </motion.span>
           )}
         </AnimatePresence>
