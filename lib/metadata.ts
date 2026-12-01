@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const siteConfig = {
-  name: "Portfolio | Paulo Eduardo",
+  name: "Paulo Eduardo",
   description:
-    "Desenvolvi esse site Portfolio com o objetivo de apresentar meus projetos, habilidades e experiências profissionais de forma clara e concisa. Aqui você encontrará informações sobre minha formação acadêmica, minhas competências técnicas e meus projetos mais recentes, além de poder entrar em contato comigo para possíveis oportunidades de trabalho ou colaboração.",
-  url: "https://github.com/PauloEduards",
-  email:"pauloedu.1510@gmail.com",
+    "Desenvolvi esse site Portfolio com o objetivo de apresentar meus projetos, habilidades e experiências profissionais de forma clara e concisa.",
+  url: "https://portfolio-nine-bay-99.vercel.app",
+  email: "pauloedu.1510@gmail.com",
   ogImage: "/og-image.png",
   creator: "@yourhandle",
   authors: [
