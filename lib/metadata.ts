@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 
 export const siteConfig = {
-  name: "Portfolio",
+  name: "Paulo Eduardo",
   description:
-    "A modern, accessible portfolio template built with Next.js, Tailwind CSS, and TypeScript.",
-  url: "https://example.com",
+    "Desenvolvi esse site Portfolio com o objetivo de apresentar meus projetos, habilidades e experiências profissionais de forma clara e concisa.",
+  url: "https://portfolio-nine-bay-99.vercel.app",
+  email: "pauloedu.1510@gmail.com",
   ogImage: "/og-image.png",
   creator: "@yourhandle",
   authors: [
     {
-      name: "Your Name",
-      url: "https://example.com",
+      name: "Paulo Eduardo",
+      url: "https://www.linkedin.com/in/pauloeduards",
     },
   ],
   keywords: [
@@ -50,7 +51,7 @@ export const baseMetadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "pt_BR",
     url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,

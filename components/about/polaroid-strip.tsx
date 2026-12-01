@@ -60,7 +60,12 @@ function PolaroidCard({
       ref={ref}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      initial={{ opacity: 0, y: -120, filter: "blur(18px)", rotate: photo.rotate }}
+      initial={{
+        opacity: 0,
+        y: -120,
+        filter: "blur(18px)",
+        rotate: photo.rotate,
+      }}
       animate={{ opacity: 1, y: 0, filter: "blur(0px)", rotate: photo.rotate }}
       transition={{
         duration: 0.9,
@@ -87,11 +92,13 @@ export function PolaroidStrip(): ReactNode {
   );
 
   if (!mounted) {
-    return <div aria-hidden="true" className="h-[clamp(8rem,15vw,12rem)] w-full" />;
+    return (
+      <div aria-hidden="true" className="h-[clamp(8rem,15vw,12rem)] w-full" />
+    );
   }
 
   return (
-    <div className="flex flex-wrap w-full items-start justify-center gap-1 px-4 sm:gap-1.5 sm:px-8">
+    <div className="flex w-full flex-wrap items-start justify-center gap-1 px-4 sm:gap-1.5 sm:px-8">
       {PHOTOS.map((photo, i) => (
         <PolaroidCard key={photo.id} photo={photo} index={i} />
       ))}
