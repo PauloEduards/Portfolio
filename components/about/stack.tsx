@@ -11,20 +11,11 @@ type Chip = {
   iconUrl?: string;
 };
 
+// TODO(Paulo): revisar a lista de tecnologias. Deixei só as que este próprio site usa (Next.js, React, TypeScript, Tailwind CSS, GitHub e Vercel) e tirei as do template (Figma, shadcn/ui, Cursor, GSAP). Adicione as que você realmente usa; "slug" é o nome do ícone em simpleicons.org e "iconUrl" é opcional.
 const CHIPS: Chip[] = [
-  {
-    label: "Figma",
-    slug: "figma",
-    bg: "#1f1f1f",
-    fg: "#ffffff",
-    iconUrl: "https://svgl.app/library/figma.svg",
-  },
   { label: "React", slug: "react", bg: "#1FB6CB", fg: "#ffffff" },
   { label: "Next.js", slug: "nextdotjs", bg: "#1f1f1f", fg: "#ffffff" },
   { label: "TypeScript", slug: "typescript", bg: "#2F74C0", fg: "#ffffff" },
-  { label: "shadcn/ui", slug: "shadcnui", bg: "#5b54ff", fg: "#ffffff" },
-  { label: "Cursor", slug: "cursor", bg: "#111111", fg: "#ffffff" },
-  { label: "GSAP", slug: "gsap", bg: "#0AE448", fg: "#0a0a0a" },
   { label: "GitHub", slug: "github", bg: "#181717", fg: "#ffffff" },
   { label: "Vercel", slug: "vercel", bg: "#0a0a0a", fg: "#ffffff" },
   { label: "Tailwind CSS", slug: "tailwindcss", bg: "#2BBCF5", fg: "#ffffff" },
@@ -214,7 +205,7 @@ export function Stack(): ReactNode {
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
         <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-          Stack
+          Tecnologias
         </h3>
       </div>
 
@@ -222,7 +213,7 @@ export function Stack(): ReactNode {
         <button
           type="button"
           onClick={() => setResetKey((k) => k + 1)}
-          aria-label="Reset stack"
+          aria-label="Reiniciar animação das tecnologias"
           className="focus-ring border-foreground/8 bg-background text-foreground/70 hover:text-foreground absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors"
         >
           <RotateCcw

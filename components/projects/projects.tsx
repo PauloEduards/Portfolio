@@ -14,9 +14,9 @@ import Link from "next/link";
 import { FadeIn } from "@/components/ui/motion-primitives";
 
 /**
- * Project imagery below is mockup-only. All visuals are sourced from
- * Dribbble and credit belongs to the original creators on dribbble.com.
- * Replace these with your own work before shipping.
+ * As imagens dos projetos abaixo são apenas mockups. Todas vêm do Dribbble
+ * e os créditos pertencem aos autores originais em dribbble.com.
+ * Substitua pelos seus próprios trabalhos antes de publicar.
  */
 
 type Project = {
@@ -31,87 +31,90 @@ type Project = {
   imageAlt: string;
 };
 
+// TODO(Paulo): estes seis projetos são mockups do template (textos traduzidos, imagens do Dribbble). Substitua pelos seus projetos reais: título, descrição, "meta" (seu papel e ano), imagem e texto alternativo.
 const PROJECTS: Project[] = [
   {
     id: "loom",
     icon: Sparkles,
     iconLabel: "LOOM",
     title:
-      "An AI writing companion that thinks alongside you, allowing you to capture ideas, edits, and drafts in one focused space.",
+      "Um assistente de escrita com IA que pensa junto com você, reunindo ideias, edições e rascunhos em um único espaço focado.",
     description:
-      "I designed Loom, a focused writing surface where ideas, edits, and drafts coexist without the chat clutter.",
-    meta: "Design Engineer, 2024",
+      "Projetei o Loom, um ambiente de escrita focado onde ideias, edições e rascunhos convivem sem a bagunça de um chat.",
+    meta: "Engenheiro de design, 2024",
     imageRatio: 752 / 497,
     image:
       "https://cdn.dribbble.com/userupload/46128964/file/b92b9d268dd928642ca94bd49e32923a.jpg?resize=752x497&vertical=center",
-    imageAlt: "Loom AI writing companion mockup",
+    imageAlt: "Mockup do Loom, assistente de escrita com IA",
   },
   {
     id: "atlas",
     icon: Compass,
     iconLabel: "Atlas Studio",
-    title: "A two week brand and product sprint for a creative studio.",
+    title:
+      "Um sprint de duas semanas de marca e produto para um estúdio criativo.",
     description:
-      "End to end identity, marketing site, and a small product surface designed to feel quietly confident across every touchpoint.",
-    meta: "Product & Brand Designer, 2025",
+      "Identidade completa, site institucional e uma pequena interface de produto, pensados para transmitir uma confiança discreta em cada ponto de contato.",
+    meta: "Designer de produto e marca, 2025",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/24599416/file/original-1ae5075dcd129aebb16bdbca24b41ac7.png?resize=1024x768&vertical=center",
-    imageAlt: "Atlas Studio brand and product sprint mockup",
+    imageAlt: "Mockup do sprint de marca e produto do Atlas Studio",
   },
   {
     id: "rhythm",
     icon: LineChart,
     iconLabel: "Rhythm",
-    title: "Calm analytics for indie founders.",
+    title: "Analytics tranquilo para fundadores independentes.",
     description:
-      "A weekly digest that turns raw product data into a simple narrative. Built so you can read it on a Sunday with coffee.",
-    meta: "Founder & Designer, 2024",
+      "Um resumo semanal que transforma dados brutos de produto em uma narrativa simples. Feito para ser lido num domingo, com um café.",
+    meta: "Fundador e designer, 2024",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/47357856/file/75841fa59f32f05ca6c5ddf02d08dfe6.png?resize=1024x768&vertical=center",
-    imageAlt: "Rhythm calm analytics mockup",
+    imageAlt: "Mockup do Rhythm, analytics tranquilo",
   },
   {
     id: "groove",
     icon: Wand2,
     iconLabel: "Groove",
     title:
-      "Reimagining the booking flow for a music school, asisting thousands of students in finding the right lessons.",
+      "Reimaginando o fluxo de agendamento de uma escola de música e ajudando milhares de alunos a encontrar as aulas certas.",
     description:
-      "I led a redesign of the lesson booking experience, cutting drop off in half and making the schedule feel like a calendar people actually want to open.",
-    meta: "Lead Designer, 2023",
+      "Liderei o redesign da experiência de agendamento de aulas, reduzindo o abandono pela metade e fazendo a agenda parecer um calendário que as pessoas realmente querem abrir.",
+    meta: "Designer líder, 2023",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/43955214/file/original-d4cde1de803e84b97d8892e3444c04b0.png?resize=1024x768&vertical=center",
-    imageAlt: "Groove music school booking flow mockup",
+    imageAlt: "Mockup do fluxo de agendamento da escola de música Groove",
   },
   {
     id: "fieldnote",
     icon: Layers,
     iconLabel: "Fieldnote",
     title:
-      "A pocket sized research tool for design teams that want to get out of their docs and into the world.",
+      "Uma ferramenta de pesquisa de bolso para times de design que querem sair dos documentos e ir para o mundo.",
     description:
-      "Capture quotes, tag patterns, and synthesize themes in one place. The interface stays out of the way so the thinking can happen.",
-    meta: "Design Engineer, 2024",
+      "Registre citações, marque padrões e sintetize temas em um só lugar. A interface sai do caminho para que as ideias aconteçam.",
+    meta: "Engenheiro de design, 2024",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/30310902/file/original-621e7fe47be9d11ee14544456c693bec.png?resize=1024x768&vertical=center",
-    imageAlt: "Fieldnote pocket sized research tool mockup",
+    imageAlt: "Mockup do Fieldnote, ferramenta de pesquisa de bolso",
   },
   {
     id: "talkback",
     icon: Bot,
     iconLabel: "Talkback",
-    title: "A friendlier interface for talking to language models.",
+    title:
+      "Uma interface mais amigável para conversar com modelos de linguagem.",
     description:
-      "An exploration of how AI chat could feel less like a terminal and more like a conversation with a curious friend.",
-    meta: "Independent Project, 2025",
+      "Uma exploração de como um chat com IA poderia parecer menos um terminal e mais uma conversa com um amigo curioso.",
+    meta: "Projeto independente, 2025",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/16560717/file/original-c6f745d50302d66609bfe080f99f5396.png?resize=1024x768&vertical=center",
-    imageAlt: "Talkback friendlier AI chat interface mockup",
+    imageAlt: "Mockup do Talkback, interface de chat com IA mais amigável",
   },
 ];
 
@@ -132,11 +135,11 @@ export function Projects({
         {withHeadline ? (
           <FadeIn className="flex flex-col items-center gap-5 pt-12 pb-10 text-center sm:pt-20 sm:pb-14">
             <h2 className="text-foreground font-serif text-[2.5rem] leading-[1.05] font-medium tracking-tight md:text-[3rem] lg:text-[3.5rem]">
-              My projects
+              Meus projetos
             </h2>
             <p className="text-foreground/65 max-w-[33ch] text-[18px] leading-[1.45] tracking-tight sm:text-[20px]">
-              From playful experiments to thoughtful systems, a look at the work
-              I&rsquo;m proud to have shipped.
+              De experimentos despretensiosos a sistemas bem pensados, uma
+              amostra dos trabalhos que tenho orgulho de ter entregado.
             </p>
           </FadeIn>
         ) : null}
@@ -153,7 +156,7 @@ export function Projects({
               href="/projects"
               className="border-foreground/8 focus-ring group bg-background text-foreground hover:bg-foreground/5 inline-flex cursor-pointer items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors"
             >
-              View all projects
+              Ver todos os projetos
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 aria-hidden="true"

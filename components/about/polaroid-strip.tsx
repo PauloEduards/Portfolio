@@ -10,6 +10,7 @@ type Polaroid = {
   rotate: number;
 };
 
+// TODO(Paulo): as polaroids ainda não têm fotos nem legendas; cada uma mostra só um padrão pontilhado (DottedPattern). Decida se quer colocar suas fotos aqui (isso exige adicionar um campo de imagem em Polaroid e trocar o DottedPattern por <img>) ou manter assim.
 const PHOTOS: Polaroid[] = [
   { id: "a", rotate: -8 },
   { id: "b", rotate: 6 },

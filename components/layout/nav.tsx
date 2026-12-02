@@ -20,9 +20,9 @@ type NavItem = {
 };
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
+  { label: "Início", href: "/" },
+  { label: "Projetos", href: "/projects" },
+  { label: "Sobre", href: "/about" },
 ];
 
 function useIsMounted(): boolean {
@@ -84,9 +84,9 @@ function NavThemeToggle(): ReactNode {
       aria-label={
         mounted
           ? isDark
-            ? "Switch to light theme"
-            : "Switch to dark theme"
-          : "Toggle theme"
+            ? "Mudar para o tema claro"
+            : "Mudar para o tema escuro"
+          : "Alternar tema"
       }
       aria-pressed={mounted ? isDark : undefined}
       className="focus-ring bg-background ring-foreground/8 relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full ring-1 transition-colors"
@@ -131,10 +131,9 @@ export function Nav(): ReactNode {
     const list = listRef.current;
     const activeEl = activeIndex >= 0 ? itemRefs.current[activeIndex] : null;
     if (!list || !activeEl) {
-
       // eslint-disable-next-line react-hooks/set-state-in-effect -- medição do DOM: só é possível medir depois do render, padrão legítimo do useLayoutEffect.
       setPillRect(null);
-      
+
       return;
     }
     const listRect = list.getBoundingClientRect();
@@ -153,7 +152,7 @@ export function Nav(): ReactNode {
 
   return (
     <nav
-      aria-label="Primary"
+      aria-label="Principal"
       className="fixed top-6 left-1/2 z-50 -translate-x-1/2"
     >
       <div className="bg-background border-foreground/8 flex items-center gap-1 rounded-full border p-1.5 shadow-sm">

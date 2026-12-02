@@ -1,22 +1,13 @@
 import type { ReactNode } from "react";
 
-const SKILLS = [
-  "UI/UX Design",
-  "Design Systems",
-  "Prototyping & Motion",
-  "Frontend Development",
-  "TypeScript & React",
-  "Interaction Design",
-  "Performance Tuning",
-  "Accessibility",
-  "Visual Identity",
-];
+// TODO(Paulo): listar aqui as suas habilidades reais (ex.: áreas em que atua, tipos de projeto, competências). Hoje só há um item genérico baseado na descrição do site.
+const SKILLS = ["Desenvolvimento full stack"];
 
 export function Skills(): ReactNode {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-        What I do
+        O que eu faço
       </h3>
       <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 rounded-4xl border p-2 sm:p-4">
         <div className="flex flex-wrap gap-3">

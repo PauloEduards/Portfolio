@@ -15,6 +15,7 @@ export const metadata: Metadata = createMetadata({
   path: "/about",
 });
 
+// TODO(Paulo): escrever sua bio de verdade nos três parágrafos abaixo (trajetória, como começou a programar, foco atual e o que você busca). O texto atual é só um resumo genérico baseado na descrição do site.
 export default function AboutPage(): ReactNode {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
@@ -26,49 +27,35 @@ export default function AboutPage(): ReactNode {
         <FadeIn delay={0.5}>
           <div className="border-foreground/5 bg-foreground/1.5 dark:bg-foreground/3 rounded-4xl border p-8 sm:p-12">
             <h1 className="text-foreground font-serif text-[1.75rem] font-medium tracking-tight sm:text-[2rem]">
-              Hello! I&rsquo;m{" "}
+              Olá! Eu sou{" "}
               <span className="border-foreground/30 border-b pb-0.5">
-                Josh Mercer
+                Paulo Eduardo
               </span>
               .
             </h1>
             <div className="text-foreground/75 mt-8 space-y-6 text-[17px] leading-[1.7] tracking-tight sm:text-[18px]">
               <p>
-                A{" "}
+                Sou{" "}
                 <strong className="text-foreground font-semibold">
-                  product designer and frontend engineer
+                  desenvolvedor full stack 
                 </strong>{" "}
-                passionate about building intuitive, human-centered digital
-                experiences. With a background in{" "}
+                e formado em{" "}
                 <strong className="text-foreground font-semibold">
-                  visual craft
-                </strong>{" "}
-                and{" "}
-                <strong className="text-foreground font-semibold">
-                  interaction design
+                  Análise e Desenvolvimento de Sistemas
                 </strong>
-                , I bring a unique blend of design thinking and technical
-                execution to every project.
+                .
               </p>
               <p>
-                My journey into design began when I realized how often good user
-                experience was missing from powerful tools. That led me to
-                embrace{" "}
+                Neste espaço, documento os{" "}
                 <strong className="text-foreground font-semibold">
-                  user-centered design
+                  projetos que construo
                 </strong>{" "}
-                as both a mindset and a craft, one that balances clarity,
-                creativity, and functionality.
+                e o que aprendo com cada um deles.
               </p>
               <p>
-                Currently leading design at small product teams shipping
-                software for{" "}
+                Se quiser conversar sobre algum projeto,{" "}
                 <strong className="text-foreground font-semibold">
-                  creative professionals
-                </strong>
-                , I&rsquo;m always looking for opportunities to{" "}
-                <strong className="text-foreground font-semibold">
-                  shape thoughtful interfaces and build scalable design systems
+                  fique à vontade para entrar em contato
                 </strong>
                 .
               </p>
