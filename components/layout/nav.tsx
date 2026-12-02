@@ -132,7 +132,7 @@ export function Nav(): ReactNode {
     const activeEl = activeIndex >= 0 ? itemRefs.current[activeIndex] : null;
     if (!list || !activeEl) {
 
-      //eslint-disable-next-line react-hooks/set-state-in-effect -- medição do DOM: só é possível medir depois do render, padrão legítimo do useLayoutEffect.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- medição do DOM: só é possível medir depois do render, padrão legítimo do useLayoutEffect.
       setPillRect(null);
       
       return;

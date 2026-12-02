@@ -7,7 +7,7 @@ export const siteConfig = {
   url: "https://portfolio-nine-bay-99.vercel.app",
   email: "pauloedu.1510@gmail.com",
   ogImage: "/og-image.png",
-  creator: "@yourhandle",
+  creator: "@paulo_e.du",
   authors: [
     {
       name: "Paulo Eduardo",
