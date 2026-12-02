@@ -5,7 +5,7 @@ import { Check, Copy, Mail } from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 
-import {siteConfig} from "@/lib/metadata";
+import { siteConfig } from "@/lib/metadata";
 
 const EMAIL = siteConfig.email;
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -45,7 +45,7 @@ export function ContactButton(): ReactNode {
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
       aria-label={
-        copied ? "Email copied" : open ? `Copy ${EMAIL}` : "Show email"
+        copied ? "E-mail copiado" : open ? `Copiar ${EMAIL}` : "Mostrar e-mail"
       }
       transition={{ layout: { duration: 0.55, ease: EASE } }}
       style={{ borderRadius: 12 }}

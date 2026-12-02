@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 export const siteConfig = {
   name: "Paulo Eduardo",
   description:
-    "Desenvolvi esse site Portfolio com o objetivo de apresentar meus projetos, habilidades e experiências profissionais de forma clara e concisa.",
+    "Desenvolvedor full stack em formação, formado em ADS. Aqui documento os projetos que construo e o que aprendo com cada um.",
   url: "https://portfolio-nine-bay-99.vercel.app",
   email: "pauloedu.1510@gmail.com",
   ogImage: "/og-image.png",
-  creator: "@paulo_e.du",
   authors: [
     {
       name: "Paulo Eduardo",
@@ -15,8 +14,8 @@ export const siteConfig = {
     },
   ],
   keywords: [
-    "portfolio",
-    "personal site",
+    "portfólio",
+    "site pessoal",
     "Next.js",
     "React",
     "Tailwind CSS",
@@ -33,7 +32,6 @@ export const baseMetadata: Metadata = {
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
   authors: [...siteConfig.authors],
-  creator: siteConfig.creator,
   publisher: siteConfig.name,
   robots: {
     index: true,
@@ -70,7 +68,6 @@ export const baseMetadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    creator: siteConfig.creator,
   },
   icons: {
     icon: "/favicon.ico",
