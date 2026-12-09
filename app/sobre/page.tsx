@@ -12,11 +12,11 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = createMetadata({
   title: "Sobre",
   description: "Sobre mim, histórico e como entrar em contato.",
-  path: "/about",
+  path: "/sobre",
 });
 
 // TODO(Paulo): escrever sua bio de verdade nos três parágrafos abaixo (trajetória, como começou a programar, foco atual e o que você busca). O texto atual é só um resumo genérico baseado na descrição do site.
-export default function AboutPage(): ReactNode {
+export default function SobrePage(): ReactNode {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
       <section className="mx-auto w-full max-w-312 pt-40 sm:pt-56">
@@ -37,7 +37,7 @@ export default function AboutPage(): ReactNode {
               <p>
                 Sou{" "}
                 <strong className="text-foreground font-semibold">
-                  desenvolvedor full stack 
+                  desenvolvedor full stack
                 </strong>{" "}
                 e formado em{" "}
                 <strong className="text-foreground font-semibold">
