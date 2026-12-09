@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 
+const links = {
+  linkedin: "https://www.linkedin.com/in/pauloeduards",
+  github: "https://github.com/PauloEduards",
+} as const;
+
 export const siteConfig = {
   name: "Paulo Eduardo",
   description:
@@ -7,10 +12,11 @@ export const siteConfig = {
   url: "https://portfolio-nine-bay-99.vercel.app",
   email: "pauloedu.1510@gmail.com",
   ogImage: "/og-image.png",
+  links,
   authors: [
     {
       name: "Paulo Eduardo",
-      url: "https://www.linkedin.com/in/pauloeduards",
+      url: links.linkedin,
     },
   ],
   keywords: [
