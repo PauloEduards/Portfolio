@@ -19,6 +19,7 @@ const COLUNAS: Record<number, string> = {
   1: "md:grid-cols-1",
   2: "md:grid-cols-2",
   3: "md:grid-cols-3",
+  4: "md:grid-cols-4",
 };
 
 // Seção 3: mapa de conhecimento. Full Stack no topo, uma área por ramo e os
@@ -35,7 +36,7 @@ export function KnowledgeMap({ grupos }: { grupos: GrupoDeArea[] }): ReactNode {
           id="titulo-mapa"
           className="text-foreground font-serif text-[2.25rem] leading-[1.05] font-medium tracking-tight sm:text-[2.75rem]"
         >
-          Mapa de problemas
+          Soluções desenvolvidas
         </h2>
         <Link
           href="/problemas"
@@ -52,13 +53,13 @@ export function KnowledgeMap({ grupos }: { grupos: GrupoDeArea[] }): ReactNode {
 
         {grupos.length === 0 ? (
           <p className="text-foreground/60 mt-6 text-sm">
-            Nenhum problema publicado ainda.
+            Nenhuma solução publicada ainda.
           </p>
         ) : (
           <>
             <div aria-hidden="true" className="bg-foreground/20 h-8 w-px" />
             <div
-              className={`grid w-full gap-10 ${COLUNAS[grupos.length] ?? "md:grid-cols-3"}`}
+              className={`grid w-full gap-10 ${COLUNAS[grupos.length] ?? "md:grid-cols-4"}`}
             >
               {grupos.map((grupo) => (
                 <Ramo key={grupo.area} grupo={grupo} />

@@ -31,6 +31,15 @@ status: em-andamento
 repo: https://github.com/usuario/repositorio
 demo: https://exemplo.com
 
+# Opcional: imagem de capa. Aparece no card, no topo da página e na prévia
+# quando o link é compartilhado. O "src" é o caminho a partir de public/.
+# "alt" descreve a imagem para leitores de tela (obrigatório se houver imagem).
+# Se o arquivo não existir em public/, o build falha avisando.
+# Para usar: salve em public/imagens/projetos/ e tire o "#" das 3 linhas abaixo.
+# imagem:
+#   src: /imagens/projetos/nome-do-projeto.jpg
+#   alt: Descreva o que aparece na imagem.
+
 # Data no formato AAAA-MM-DD. Os itens mais recentes aparecem primeiro.
 data: 2026-01-01
 ---
@@ -49,13 +58,13 @@ data: 2026-01-01
     ## Próximos passos
 
   Seções montadas pelo site (o texto em MDX é opcional e aparece antes):
-    ## Resumo                 -> mostra o "resumo" do frontmatter
-    ## Problemas que resolve  -> lista os problemas de "problemas"
+    ## Resumo                 -> mostra o "resumo" do frontmatter (ou o texto daqui, se houver)
+    ## Soluções desenvolvidas -> lista os problemas de "problemas"
     ## Stack e por quê        -> mostra a "stack"; escreva aqui o porquê
     ## Links                  -> mostra "repo" e "demo"
 */}
 
-## Problemas que resolve
+## Soluções desenvolvidas
 
 Como cada problema apareceu neste projeto.
 

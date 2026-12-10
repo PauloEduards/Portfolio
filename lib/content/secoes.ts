@@ -29,8 +29,8 @@ export const SECOES_PROBLEMA = [
 export const SECOES_PROJETO = [
   { id: "resumo", titulo: "Resumo", gerada: true },
   {
-    id: "problemas-que-resolve",
-    titulo: "Problemas que resolve",
+    id: "solucoes-desenvolvidas",
+    titulo: "Soluções desenvolvidas",
     gerada: true,
   },
   { id: "stack-e-por-que", titulo: "Stack e por quê", gerada: true },

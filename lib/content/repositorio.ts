@@ -125,6 +125,30 @@ function conferirReferencias(
   }
 }
 
+export type OpcoesRepositorio = {
+  /**
+   * Diz se o arquivo de uma imagem existe. Vem de fora (em index.ts ele olha
+   * a pasta public/) para que o repositório não precise acessar o disco.
+   * Se não for passado, a existência das imagens não é conferida.
+   */
+  imagemExiste?: (src: string) => boolean;
+};
+
+/** Toda imagem citada no frontmatter precisa existir em public/. */
+function conferirImagens(
+  itens: Array<Problema | Projeto>,
+  imagemExiste: (src: string) => boolean
+): void {
+  for (const item of itens) {
+    if (item.imagem && !imagemExiste(item.imagem.src)) {
+      throw new ErroDeConteudo(
+        item.arquivo,
+        `a imagem "${item.imagem.src}" não foi encontrada. Salve o arquivo em public${item.imagem.src} ou corrija o caminho em "imagem.src".`
+      );
+    }
+  }
+}
+
 /**
  * Recebe o conteúdo bruto (lido do disco ou montado num teste), valida tudo
  * e devolve as funções de consulta.
@@ -132,7 +156,10 @@ function conferirReferencias(
  * Não acessa o disco: dado o mesmo conteúdo, devolve sempre as mesmas
  * respostas. É isso que permite testar as consultas sem criar arquivos.
  */
-export function criarRepositorio(conteudo: ConteudoBruto): Repositorio {
+export function criarRepositorio(
+  conteudo: ConteudoBruto,
+  opcoes: OpcoesRepositorio = {}
+): Repositorio {
   const problemas = conteudo.problemas
     .map(montarProblema)
     .sort(maisRecentePrimeiro);
@@ -144,6 +171,9 @@ export function criarRepositorio(conteudo: ConteudoBruto): Repositorio {
   const projetosPorSlug = new Map(projetos.map((p) => [p.slug, p]));
 
   conferirReferencias(projetos, problemasPorSlug);
+  if (opcoes.imagemExiste) {
+    conferirImagens([...problemas, ...projetos], opcoes.imagemExiste);
+  }
 
   // As funções devolvem arrays novos para que quem chama não altere os dados
   // guardados aqui por acidente (ex.: chamando .sort() no resultado).

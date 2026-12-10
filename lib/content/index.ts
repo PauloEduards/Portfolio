@@ -10,13 +10,15 @@
  * importado por Server Components, generateStaticParams, sitemap etc.
  */
 import type { Area } from "./schemas";
-import { lerConteudo } from "./leitor";
+import { imagemExisteEmPublic, lerConteudo } from "./leitor";
 import {
   criarRepositorio,
   type Problema,
   type Projeto,
   type Repositorio,
 } from "./repositorio";
+
+const OPCOES = { imagemExiste: imagemExisteEmPublic };
 
 let repositorioEmCache: Repositorio | undefined;
 
@@ -27,9 +29,9 @@ let repositorioEmCache: Repositorio | undefined;
  */
 function repositorio(): Repositorio {
   if (process.env.NODE_ENV !== "production") {
-    return criarRepositorio(lerConteudo());
+    return criarRepositorio(lerConteudo(), OPCOES);
   }
-  repositorioEmCache ??= criarRepositorio(lerConteudo());
+  repositorioEmCache ??= criarRepositorio(lerConteudo(), OPCOES);
   return repositorioEmCache;
 }
 
@@ -43,7 +45,7 @@ export function getProblema(slug: string): Problema | undefined {
   return repositorio().getProblema(slug);
 }
 
-/** Problemas de uma área ("backend", "frontend" ou "infra"). */
+/** Problemas de uma área ("backend", "frontend", "embarcados" ou "infra"). */
 export function getProblemasPorArea(area: Area): Problema[] {
   return repositorio().getProblemasPorArea(area);
 }

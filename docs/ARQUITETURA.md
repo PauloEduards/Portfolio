@@ -12,6 +12,11 @@ O site mostra **problemas** de desenvolvimento (ex.: idempotência) e os
 `.mdx` dentro de `content/`. O código só lê esses arquivos e monta as páginas.
 Para publicar algo novo, você cria um arquivo; não precisa mexer em código.
 
+> **Nome na tela × nome no código.** Para o visitante, essa parte do site se
+> chama **"Soluções"** (nav, títulos e a seção "Soluções desenvolvidas" de cada
+> projeto). No código, nas pastas e na URL ela continua se chamando
+> `problemas`, porque cada arquivo descreve um problema e a solução dele.
+
 ## Mapa de pastas
 
 ```
@@ -20,7 +25,7 @@ app/                      Rotas do site (cada pasta com page.tsx vira uma URL)
   problemas/page.tsx      Lista de problemas (/problemas)
   problemas/[slug]/       Página de um problema (/problemas/idempotencia)
   projetos/page.tsx       Lista de projetos (/projetos)
-  projetos/[slug]/        Página de um projeto (/projetos/rastreador-de-candidaturas)
+  projetos/[slug]/        Página de um projeto (/projetos/meu-projeto)
   sobre/page.tsx          Página "Sobre" (/sobre)
   sitemap.ts              Gera /sitemap.xml com todas as páginas
   layout.tsx              Moldura comum a todas as páginas (nav, fundo, fontes)
@@ -42,6 +47,10 @@ lib/
   content/                Camada de conteúdo: lê, valida e consulta os .mdx
   metadata.ts             Dados do site (nome, e-mail, links) e createMetadata
   config.ts, motion.tsx   Configurações do template
+
+public/
+  imagens/problemas/      Imagens de capa dos problemas
+  imagens/projetos/       Imagens de capa dos projetos
 
 docs/                     Esta documentação
 ```
@@ -79,7 +88,7 @@ O caminho completo, durante o `npm run build`:
 
 2. **Validação** (`lib/content/repositorio.ts` + `schemas.ts`). Cada
    frontmatter passa pelo **schema Zod** (a "regra" de como os dados devem ser).
-   Se faltar um campo, se a área não for `backend`/`frontend`/`infra`, se o
+   Se faltar um campo, se a área não for `backend`/`frontend`/`embarcados`/`infra`, se o
    resumo passar de 160 caracteres, etc., é lançado um `ErroDeConteudo` com o
    nome do arquivo e do campo. O slug também precisa ser igual ao nome do
    arquivo.
@@ -94,7 +103,7 @@ O caminho completo, durante o `npm run build`:
    falha com uma mensagem assim:
 
    ```
-   Erro de conteúdo em content/projetos/rastreador-de-candidaturas.mdx:
+   Erro de conteúdo em content/projetos/meu-projeto.mdx:
    o problema "cache-distribuido" listado em "problemas" não existe em
    content/problemas/. Problemas disponíveis: idempotencia.
    ```
@@ -121,15 +130,15 @@ publicar um site quebrado.
 Todas devolvem listas ordenadas da **mais recente para a mais antiga** (pelo
 campo `data`).
 
-| Função                                 | O que faz                                                           |
-| -------------------------------------- | ------------------------------------------------------------------- |
-| `getProblemas()`                       | Todos os problemas.                                                 |
-| `getProblema(slug)`                    | Um problema pelo slug, ou `undefined` se não existir.               |
-| `getProblemasPorArea(area)`            | Só os problemas de uma área (`"backend"`, `"frontend"`, `"infra"`). |
-| `getProjetos()`                        | Todos os projetos.                                                  |
-| `getProjeto(slug)`                     | Um projeto pelo slug, ou `undefined`.                               |
-| `getProjetosQueResolvem(slugProblema)` | Projetos que listam esse problema (sentido problema → projetos).    |
-| `getProblemasDoProjeto(projeto)`       | Problemas que o projeto resolve (sentido projeto → problemas).      |
+| Função                                 | O que faz                                                                           |
+| -------------------------------------- | ----------------------------------------------------------------------------------- |
+| `getProblemas()`                       | Todos os problemas.                                                                 |
+| `getProblema(slug)`                    | Um problema pelo slug, ou `undefined` se não existir.                               |
+| `getProblemasPorArea(area)`            | Só os problemas de uma área (`"backend"`, `"frontend"`, `"embarcados"`, `"infra"`). |
+| `getProjetos()`                        | Todos os projetos.                                                                  |
+| `getProjeto(slug)`                     | Um projeto pelo slug, ou `undefined`.                                               |
+| `getProjetosQueResolvem(slugProblema)` | Projetos que listam esse problema (sentido problema → projetos).                    |
+| `getProblemasDoProjeto(projeto)`       | Problemas que o projeto resolve (sentido projeto → problemas).                      |
 
 ### A relação N:N
 
@@ -189,6 +198,32 @@ as peças animadas da página "Sobre". Uma futura demo interativa em
 `/problemas/[slug]` também precisará de `"use client"` (veja
 `components/problemas/demonstracao.tsx`).
 
+## Imagens
+
+Problemas e projetos podem ter uma imagem de capa (opcional). Ela aparece no
+card, no topo da página e na prévia quando alguém compartilha o link.
+
+1. Salve o arquivo em `public/imagens/projetos/` (ou `public/imagens/problemas/`).
+   Formatos aceitos: `.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`, `.gif`, `.svg`.
+2. No frontmatter, coloque o caminho **a partir de `public/`** e uma descrição:
+
+   ```yaml
+   imagem:
+     src: /imagens/projetos/bebedouro-inteligente.jpg
+     alt: Bebedouro montado na bancada, com um copo embaixo da saída de água.
+   ```
+
+O `alt` é o texto que leitores de tela falam no lugar da imagem, então ele
+descreve o que aparece nela (não repita só o título). Ele é obrigatório.
+
+A imagem é recortada para caber no formato do card (16:10) e da página (16:9),
+então prefira imagens na horizontal. Se o arquivo não existir em `public/`, o
+build falha dizendo qual `.mdx` aponta para qual caminho.
+
+O componente que desenha a imagem é `components/conteudo/imagem-capa.tsx`. Ele
+usa o `<Image>` do Next, que gera versões menores da imagem para cada tamanho de
+tela automaticamente.
+
 ## Passo a passo: adicionar um problema novo
 
 1. Copie `content/_modelos/problema.mdx` para
@@ -196,10 +231,11 @@ as peças animadas da página "Sobre". Uma futura demo interativa em
 2. No frontmatter, preencha:
    - `slug`: igual ao nome do arquivo (`race-condition`);
    - `conceito`: nome que aparece no site (`Race condition`);
-   - `area`: `backend`, `frontend` ou `infra`;
+   - `area`: `backend`, `frontend`, `embarcados` ou `infra`;
    - `resumo`: uma frase de até 160 caracteres;
    - `status`: `estudando` ou `resolvido`;
-   - `data`: `AAAA-MM-DD`.
+   - `data`: `AAAA-MM-DD`;
+   - `imagem` (opcional): veja "Imagens" abaixo.
 3. Escreva o texto embaixo de cada título: `## O problema`,
    `## Por que acontece`, `## Como resolvi`, `## O que aprendi`. Seção sem texto
    aparece como "Em construção."
@@ -216,7 +252,8 @@ O problema aparece sozinho na lista `/problemas`, no mapa da home e no
    (`concluido`, `em-andamento` ou `planejado`), `data` e:
    - `problemas`: lista de slugs que **já existem** em `content/problemas/`;
    - `stack`: lista de tecnologias (pode ser `[]` enquanto está planejado);
-   - `repo` e `demo`: opcionais, URLs completas. Apague a linha se não tiver.
+   - `repo` e `demo`: opcionais, URLs completas. Apague a linha se não tiver;
+   - `imagem` (opcional): veja "Imagens" abaixo.
 3. Escreva as seções: `## Stack e por quê`, `## Decisões técnicas`,
    `## O que deu errado`, `## Como usei IA`, `## Próximos passos`.
 4. Rode `npm run dev` e abra `http://localhost:3000/projetos/<slug>`.

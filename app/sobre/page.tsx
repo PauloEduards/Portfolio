@@ -15,7 +15,6 @@ export const metadata: Metadata = createMetadata({
   path: "/sobre",
 });
 
-// TODO(Paulo): escrever sua bio de verdade nos três parágrafos abaixo (trajetória, como começou a programar, foco atual e o que você busca). O texto atual é só um resumo genérico baseado na descrição do site.
 export default function SobrePage(): ReactNode {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
@@ -37,27 +36,31 @@ export default function SobrePage(): ReactNode {
               <p>
                 Sou{" "}
                 <strong className="text-foreground font-semibold">
-                  desenvolvedor full stack
+                  desenvolvedor full stack júnior
                 </strong>{" "}
                 e formado em{" "}
                 <strong className="text-foreground font-semibold">
                   Análise e Desenvolvimento de Sistemas
                 </strong>
-                .
+                . Comecei a programar durante a faculdade.
               </p>
               <p>
-                Neste espaço, documento os{" "}
+                Depois de formado, trabalhei em projetos profissionais e
+                pessoais: sites para alunos de faculdade, um site para uma
+                lancheria com cardápio e recebimento de pedidos, um dispenser de
+                absorventes em C++ e um{" "}
                 <strong className="text-foreground font-semibold">
-                  projetos que construo
+                  bebedouro inteligente
                 </strong>{" "}
-                e o que aprendo com cada um deles.
+                com app em React Native e ESP32.
               </p>
               <p>
-                Se quiser conversar sobre algum projeto,{" "}
+                Hoje estou em busca do{" "}
                 <strong className="text-foreground font-semibold">
-                  fique à vontade para entrar em contato
+                  meu primeiro emprego na área
                 </strong>
-                .
+                , remoto ou em Maringá e região. Aqui documento os projetos que
+                construo e as soluções que desenvolvi em cada um.
               </p>
             </div>
           </div>

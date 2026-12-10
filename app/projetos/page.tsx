@@ -7,7 +7,7 @@ import { getProblemasDoProjeto, getProjetos } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
 
 const DESCRICAO =
-  "Projetos que construí ou estou construindo, cada um com os problemas que resolve.";
+  "Projetos que construí ou estou construindo, cada um com as soluções desenvolvidas nele.";
 
 export const metadata: Metadata = createMetadata({
   title: "Projetos",

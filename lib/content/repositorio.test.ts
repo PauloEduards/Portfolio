@@ -1,5 +1,5 @@
+/// <reference types="vitest/globals" />
 import path from "node:path";
-import { describe, expect, it } from "vitest";
 
 import { ErroDeConteudo } from "./erros";
 import { lerConteudo, type ArquivoBruto } from "./leitor";
@@ -186,13 +186,75 @@ describe("validação do frontmatter", () => {
   });
 });
 
+describe("imagem", () => {
+  const imagem = { src: "/imagens/projetos/api.jpg", alt: "Tela da API" };
+
+  it("aceita imagem com src e alt e devolve os dois", () => {
+    const repo = criarRepositorio(
+      {
+        problemas: [problema("cache", { imagem })],
+        projetos: [projeto("api", ["cache"], { imagem })],
+      },
+      { imagemExiste: () => true }
+    );
+    expect(repo.getProblema("cache")?.imagem).toEqual(imagem);
+    expect(repo.getProjeto("api")?.imagem).toEqual(imagem);
+  });
+
+  it("é opcional", () => {
+    const repo = criarRepositorio({
+      problemas: [problema("cache")],
+      projetos: [],
+    });
+    expect(repo.getProblema("cache")?.imagem).toBeUndefined();
+  });
+
+  it("recusa imagem sem alt", () => {
+    expect(() =>
+      criarRepositorio({
+        problemas: [problema("x", { imagem: { src: "/a.png" } })],
+        projetos: [],
+      })
+    ).toThrow(/imagem\.alt/);
+  });
+
+  it.each(["imagens/a.png", "https://site.com/a.png", "/a.pdf", "/../a.png"])(
+    "recusa src inválido: %s",
+    (src) => {
+      expect(() =>
+        criarRepositorio({
+          problemas: [problema("x", { imagem: { src, alt: "A" } })],
+          projetos: [],
+        })
+      ).toThrow(/imagem\.src/);
+    }
+  );
+
+  it("lança erro dizendo o arquivo quando a imagem não existe em public/", () => {
+    const criar = (): unknown =>
+      criarRepositorio(
+        {
+          problemas: [problema("cache")],
+          projetos: [projeto("api", ["cache"], { imagem })],
+        },
+        { imagemExiste: () => false }
+      );
+    expect(criar).toThrow(ErroDeConteudo);
+    expect(criar).toThrow(
+      /content\/projetos\/api\.mdx.*"\/imagens\/projetos\/api\.jpg" não foi encontrada/
+    );
+  });
+});
+
 describe("conteúdo real em content/", () => {
   it("é válido e ignora a pasta _modelos", () => {
     const conteudo = lerConteudo(path.join(process.cwd(), "content"));
     const repo = criarRepositorio(conteudo);
 
-    expect(repo.getProblema("idempotencia")).toBeDefined();
+    expect(repo.getProblemas().length).toBeGreaterThan(0);
+    // Os arquivos de content/_modelos não podem virar páginas.
     expect(repo.getProblema("nome-do-problema")).toBeUndefined();
+    expect(repo.getProblema("idempotencia")).toBeUndefined();
     expect(repo.getProjeto("nome-do-projeto")).toBeUndefined();
   });
 });

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { ImagemCapa } from "@/components/conteudo/imagem-capa";
 import { Selo } from "@/components/conteudo/selo";
 import { CorpoDaSecao, Secao } from "@/components/conteudo/secao";
 import { Voltar } from "@/components/conteudo/voltar";
@@ -41,6 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: problema.conceito,
     description: problema.resumo,
     path: `/problemas/${problema.slug}`,
+    // A imagem também aparece na prévia ao compartilhar o link.
+    ...(problema.imagem && { image: problema.imagem.src }),
   });
 }
 
@@ -99,7 +102,7 @@ export default async function ProblemaPage({
     <main id="main-content" className="flex flex-1 flex-col">
       <article className="mx-auto flex w-full max-w-180 flex-col gap-14 px-6 pt-40 pb-24 sm:px-10 sm:pt-48">
         <FadeIn className="flex flex-col gap-5">
-          <Voltar href="/problemas">Todos os problemas</Voltar>
+          <Voltar href="/problemas">Todas as soluções</Voltar>
           <div className="flex flex-wrap items-center gap-2">
             <Selo>{ROTULO_AREA[problema.area]}</Selo>
             <Selo destaque={problema.status === "resolvido"}>
@@ -119,6 +122,15 @@ export default async function ProblemaPage({
             {problema.resumo}
           </p>
         </FadeIn>
+
+        {problema.imagem ? (
+          <ImagemCapa
+            imagem={problema.imagem}
+            sizes="(min-width: 768px) 720px, 100vw"
+            className="aspect-video rounded-3xl"
+            prioridade
+          />
+        ) : null}
 
         {SECOES_PROBLEMA.map((secao) => (
           <Secao key={secao.id} id={secao.id} titulo={secao.titulo}>

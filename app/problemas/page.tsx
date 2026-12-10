@@ -12,10 +12,10 @@ import {
 import { createMetadata } from "@/lib/metadata";
 
 const DESCRICAO =
-  "Problemas reais de desenvolvimento que estudei ou resolvi, agrupados por área, com os projetos onde apliquei cada solução.";
+  "Soluções para problemas reais de desenvolvimento, agrupadas por área, com os projetos onde cada uma foi aplicada.";
 
 export const metadata: Metadata = createMetadata({
-  title: "Problemas",
+  title: "Soluções desenvolvidas",
   description: DESCRICAO,
   path: "/problemas",
 });
@@ -29,12 +29,12 @@ export default function ProblemasPage(): ReactNode {
 
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <CabecalhoPagina titulo="Problemas" descricao={DESCRICAO} />
+      <CabecalhoPagina titulo="Soluções desenvolvidas" descricao={DESCRICAO} />
 
       <div className="mx-auto flex w-full max-w-275 flex-col gap-14 px-6 pb-24 sm:px-10">
         {grupos.length === 0 ? (
           <p className="text-foreground/60 text-center">
-            Nenhum problema publicado ainda.
+            Nenhuma solução publicada ainda.
           </p>
         ) : null}
 

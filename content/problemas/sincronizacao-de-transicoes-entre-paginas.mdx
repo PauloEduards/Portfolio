@@ -1,0 +1,41 @@
+---
+slug: sincronizacao-de-transicoes-entre-paginas
+conceito: Sincronização de transições entre páginas
+area: frontend
+resumo: Fazer a animação de saída de uma página só terminar quando a próxima página já carregou, para a transição não mostrar uma tela vazia.
+status: resolvido
+# Imagem (opcional): salve o arquivo em public/imagens/problemas/ e tire o "#" das 3 linhas abaixo.
+# imagem:
+#   src: /imagens/problemas/sincronizacao-de-transicoes-entre-paginas.jpg
+#   alt: Descreva o que aparece na imagem.
+data: 2026-01-01
+---
+
+## O problema
+
+Na Biblioteca de transições SVG, cada transição tem uma animação de saída (a
+página atual some) e uma de entrada (a nova página aparece). A animação de
+saída só podia acontecer quando a outra página já estivesse carregada. Para
+isso, era preciso controlar em que estado a transição está a cada momento.
+
+## Por que acontece
+
+- **Navegar não é instantâneo.** No Next.js, ao clicar num link, o código e os
+  dados da próxima página ainda podem estar sendo baixados. Se a animação de
+  saída começa no clique e termina antes disso, sobra um intervalo com a tela
+  vazia (ou a página antiga reaparecendo).
+- **A página antiga é desmontada.** Quando a nova página é renderizada, o
+  React remove a anterior. Sem controle, a animação de saída é cortada no meio
+  ou nem chega a acontecer.
+- **São várias etapas em sequência.** Uma transição passa por momentos
+  diferentes (parada, saindo, esperando a página, entrando), e cada um precisa
+  acontecer na ordem certa, mesmo que a pessoa clique em outro link no meio do
+  caminho.
+
+## Como resolvi
+
+{/* TODO(Paulo): como você controlou os estados da transição? Ex.: quais estados existiam, onde ficava esse controle (contexto, hook), como você sabia que a próxima página tinha carregado, e como o desenvolvedor exporta a transição para usar no app dele. */}
+
+## O que aprendi
+
+{/* TODO(Paulo): o que você aprendeu sobre animação e navegação no Next.js. */}

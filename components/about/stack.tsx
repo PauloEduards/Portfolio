@@ -11,11 +11,15 @@ type Chip = {
   iconUrl?: string;
 };
 
-// TODO(Paulo): revisar a lista de tecnologias. Deixei só as que este próprio site usa (Next.js, React, TypeScript, Tailwind CSS, GitHub e Vercel) e tirei as do template (Figma, shadcn/ui, Cursor, GSAP). Adicione as que você realmente usa; "slug" é o nome do ícone em simpleicons.org e "iconUrl" é opcional.
+// Tecnologias que aparecem nos seus projetos e neste site. "slug" é o nome do
+// ícone em simpleicons.org e "iconUrl" é opcional.
 const CHIPS: Chip[] = [
   { label: "React", slug: "react", bg: "#1FB6CB", fg: "#ffffff" },
-  { label: "Next.js", slug: "nextdotjs", bg: "#1f1f1f", fg: "#ffffff" },
   { label: "TypeScript", slug: "typescript", bg: "#2F74C0", fg: "#ffffff" },
+  { label: "Next.js", slug: "nextdotjs", bg: "#1f1f1f", fg: "#ffffff" },
+  { label: "React Native", slug: "react", bg: "#20232A", fg: "#ffffff" },
+  { label: "C++", slug: "cplusplus", bg: "#00599C", fg: "#ffffff" },
+  { label: "ESP32", slug: "espressif", bg: "#E7352C", fg: "#ffffff" },
   { label: "GitHub", slug: "github", bg: "#181717", fg: "#ffffff" },
   { label: "Vercel", slug: "vercel", bg: "#0a0a0a", fg: "#ffffff" },
   { label: "Tailwind CSS", slug: "tailwindcss", bg: "#2BBCF5", fg: "#ffffff" },

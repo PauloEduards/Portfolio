@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ImagemCapa } from "@/components/conteudo/imagem-capa";
 import { Selo } from "@/components/conteudo/selo";
 import { ROTULO_STATUS_PROBLEMA, type Problema } from "@/lib/content";
 
@@ -14,6 +15,13 @@ export function ProblemaCard({
 }): ReactNode {
   return (
     <article className="project-card border-foreground/8 bg-background relative flex h-full flex-col gap-3 rounded-3xl border p-5 sm:p-6">
+      {problema.imagem ? (
+        <ImagemCapa
+          imagem={problema.imagem}
+          sizes="(min-width: 1024px) 500px, (min-width: 768px) 45vw, 100vw"
+          className="mb-1 aspect-16/10 rounded-2xl"
+        />
+      ) : null}
       <header className="flex items-center justify-between gap-3">
         <h3 className="text-foreground text-[19px] leading-[1.2] font-medium tracking-tight sm:text-[20px]">
           <Link

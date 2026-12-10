@@ -24,9 +24,9 @@ export function ContactSection(): ReactNode {
         >
           Vamos trabalhar juntos
         </h2>
-        {/* TODO(Paulo): escrever a frase curta de contato (ex.: que tipo de vaga ou conversa você procura). */}
         <p className="text-foreground/65 max-w-[36ch] text-[18px] leading-[1.45] tracking-tight">
-          Frase curta
+          Estou em busca do meu primeiro emprego como desenvolvedor, remoto ou
+          em Maringá e região.
         </p>
         <ul className="mt-2 flex flex-wrap justify-center gap-3">
           {CONTATOS.map((contato) => (

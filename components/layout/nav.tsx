@@ -21,7 +21,7 @@ type NavItem = {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { label: "Início", href: "/" },
-  { label: "Problemas", href: "/problemas" },
+  { label: "Soluções", href: "/problemas" },
   { label: "Projetos", href: "/projetos" },
   { label: "Sobre", href: "/sobre" },
 ];

@@ -55,6 +55,11 @@ function lerPasta(pasta: string): ArquivoBruto[] {
     });
 }
 
+/** Diz se uma imagem do frontmatter (ex.: "/imagens/x.jpg") existe em public/. */
+export function imagemExisteEmPublic(src: string): boolean {
+  return fs.existsSync(path.join(process.cwd(), "public", src));
+}
+
 /** Lê `content/problemas` e `content/projetos`. `content/_modelos` fica de fora. */
 export function lerConteudo(
   diretorio: string = DIRETORIO_CONTEUDO

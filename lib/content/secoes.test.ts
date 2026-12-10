@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+/// <reference types="vitest/globals" />
 
 import { ErroDeConteudo } from "./erros";
 import { dividirEmSecoes, SECOES_PROBLEMA } from "./secoes";

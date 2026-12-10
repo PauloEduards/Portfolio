@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 
-// TODO(Paulo): listar aqui as suas habilidades reais (ex.: áreas em que atua, tipos de projeto, competências). Hoje só há um item genérico baseado na descrição do site.
-const SKILLS = ["Desenvolvimento full stack"];
+// TODO(Paulo): revisar. Montei esta lista a partir dos seus projetos (sites, app React Native e o ESP32); ajuste conforme for se aperfeiçoando.
+const SKILLS = [
+  "Sites e aplicações web",
+  "Apps mobile com React Native",
+  "Integração de app com hardware (ESP32)",
+];
 
 export function Skills(): ReactNode {
   return (

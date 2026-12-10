@@ -8,6 +8,7 @@ import type { Area, StatusProblema, StatusProjeto } from "./schemas";
 export const ROTULO_AREA: Record<Area, string> = {
   backend: "Backend",
   frontend: "Frontend",
+  embarcados: "Embarcados",
   infra: "Infra",
 };
 
@@ -22,13 +23,14 @@ export const ROTULO_STATUS_PROJETO: Record<StatusProjeto, string> = {
   planejado: "Planejado",
 };
 
+// Mostra só o ano: nem sempre o mês exato do projeto é conhecido, e um mês
+// "chutado" (ex.: 2025-01-01 virar "jan. de 2025") seria uma informação falsa.
 const formatoData = new Intl.DateTimeFormat("pt-BR", {
-  month: "short",
   year: "numeric",
   timeZone: "UTC",
 });
 
-/** Ex.: "dez. de 2026". Usa UTC porque o YAML lê `2026-12-09` como meia-noite UTC. */
+/** Ex.: "2026". Usa UTC porque o YAML lê `2026-12-09` como meia-noite UTC. */
 export function formatarData(data: Date): string {
   return formatoData.format(data);
 }

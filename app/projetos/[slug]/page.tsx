@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { EspacoDaImagem, ImagemCapa } from "@/components/conteudo/imagem-capa";
 import { Selo } from "@/components/conteudo/selo";
 import { CorpoDaSecao, Secao } from "@/components/conteudo/secao";
 import { ListaDeTags } from "@/components/conteudo/tag-problema";
@@ -39,6 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: projeto.titulo,
     description: projeto.resumo,
     path: `/projetos/${projeto.slug}`,
+    // A imagem também aparece na prévia ao compartilhar o link.
+    ...(projeto.imagem && { image: projeto.imagem.src }),
   });
 }
 
@@ -46,16 +49,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function conteudoGerado(id: SecaoProjetoId, projeto: Projeto): ReactNode {
   switch (id) {
     case "resumo":
+      // Se o .mdx tiver um texto em "## Resumo", ele substitui o resumo curto
+      // do frontmatter (que continua sendo usado nos cards).
+      if (projeto.secoes.resumo !== undefined) return undefined;
       return (
         <p className="text-foreground/75 text-[16px] leading-[1.7] tracking-tight sm:text-[17px]">
           {projeto.resumo}
         </p>
       );
-    case "problemas-que-resolve":
+    case "solucoes-desenvolvidas":
       return (
         <ListaDeTags
           problemas={getProblemasDoProjeto(projeto)}
-          rotulo="Problemas que este projeto resolve"
+          rotulo="Soluções desenvolvidas neste projeto"
         />
       );
     case "stack-e-por-que":
@@ -147,6 +153,17 @@ export default async function ProjetoPage({
             {projeto.titulo}
           </h1>
         </FadeIn>
+
+        {projeto.imagem ? (
+          <ImagemCapa
+            imagem={projeto.imagem}
+            sizes="(min-width: 768px) 720px, 100vw"
+            className="aspect-video rounded-3xl"
+            prioridade
+          />
+        ) : (
+          <EspacoDaImagem className="aspect-video rounded-3xl" />
+        )}
 
         {SECOES_PROJETO.map((secao) => (
           <Secao key={secao.id} id={secao.id} titulo={secao.titulo}>

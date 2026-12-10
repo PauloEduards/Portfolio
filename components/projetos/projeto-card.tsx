@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { EspacoDaImagem, ImagemCapa } from "@/components/conteudo/imagem-capa";
 import { Selo } from "@/components/conteudo/selo";
 import { ListaDeTags } from "@/components/conteudo/tag-problema";
 import {
@@ -32,6 +33,15 @@ export function ProjetoCard({
 
   return (
     <article className="project-card border-foreground/8 bg-background relative flex h-full flex-col gap-4 rounded-3xl border p-5 sm:p-6">
+      {projeto.imagem ? (
+        <ImagemCapa
+          imagem={projeto.imagem}
+          sizes="(min-width: 1024px) 500px, (min-width: 768px) 45vw, 100vw"
+          className="aspect-16/10 rounded-2xl"
+        />
+      ) : (
+        <EspacoDaImagem className="aspect-16/10 rounded-2xl" />
+      )}
       <header className="flex flex-wrap items-center gap-2">
         <Selo destaque={projeto.status === "concluido"}>
           {ROTULO_STATUS_PROJETO[projeto.status]}
@@ -61,7 +71,7 @@ export function ProjetoCard({
       <div className="mt-auto flex flex-col gap-3">
         <ListaDeTags
           problemas={problemas}
-          rotulo={`Problemas que ${projeto.titulo} resolve`}
+          rotulo={`Soluções desenvolvidas em ${projeto.titulo}`}
         />
         {projeto.stack.length > 0 ? (
           <p className="text-foreground/50 text-[12px] tracking-tight">

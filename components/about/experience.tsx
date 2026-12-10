@@ -7,18 +7,27 @@ import { useState, type ReactNode } from "react";
 type Entry = {
   company: string;
   role: string;
-  period: string;
+  period?: string;
   slug?: string;
   brand?: string;
 };
 
-// TODO(Paulo): substituir o item genérico abaixo pelas suas experiências reais (empresa, cargo, período, ex.: "mar 2024 – atual"). "slug" é opcional e busca o logo em cdn.simpleicons.org; sem ele, aparece a inicial sobre a cor "brand". Com 3 ou mais itens, o botão "Mostrar mais" passa a aparecer.
+// TODO(Paulo): adicionar o período de cada experiência no campo "period" (ex.: "2025" ou "mar 2025 – jun 2025"). Sem ele, a linha mostra só o tipo de trabalho. "slug" é opcional e busca o logo em cdn.simpleicons.org; sem ele, aparece a inicial sobre a cor "brand".
 const ENTRIES: Entry[] = [
   {
-    company: "Nome da empresa",
-    role: "Cargo",
-    period: "Início – Atual",
-    brand: "#0a0a0a",
+    company: "Sites para alunos de faculdade",
+    role: "Desenvolvimento web",
+    brand: "#2F74C0",
+  },
+  {
+    company: "Site para lancheria",
+    role: "Cardápio e recebimento de pedidos",
+    brand: "#C2410C",
+  },
+  {
+    company: "Dispenser de absorventes",
+    role: "Projeto em C++",
+    brand: "#00599C",
   },
 ];
 
@@ -67,8 +76,14 @@ export function Experience(): ReactNode {
                   </span>
                   <span className="text-foreground/65 mt-0.5 text-[14px] tracking-tight sm:text-[15px]">
                     {entry.role}
-                    <span className="text-foreground/30 mx-2">•</span>
-                    <span className="text-foreground/55">{entry.period}</span>
+                    {entry.period ? (
+                      <>
+                        <span className="text-foreground/30 mx-2">•</span>
+                        <span className="text-foreground/55">
+                          {entry.period}
+                        </span>
+                      </>
+                    ) : null}
                   </span>
                 </div>
               </li>
