@@ -53,11 +53,10 @@ export function ContactCard(): ReactNode {
                     label="LinkedIn"
                     imageSrc="/linkedin.svg"
                   />
-                  {/* TODO(Paulo): este ícone ainda é o X do template (href genérico "https://x.com") e você não usa o X. Troque href/label/imageSrc pela rede que quiser exibir (ex.: GitHub ou Instagram, com o ícone em public/) ou remova este SocialIcon. */}
                   <SocialIcon
-                    href="https://x.com"
-                    label="X"
-                    imageSrc="/x.svg"
+                    href={siteConfig.links.github}
+                    label="GitHub"
+                    imageSrc="/github.svg"
                   />
                 </div>
                 <div className="flex flex-col items-center gap-1 text-center">

@@ -1,0 +1,43 @@
+---
+slug: tratamento-de-dados-de-sensores
+conceito: Tratamento de dados de sensores
+area: embarcados
+resumo: Ler os sensores de um equipamento e transformar as leituras brutas em dados confiáveis para controlar o funcionamento dele.
+status: resolvido
+# Imagem (opcional): salve o arquivo em public/imagens/problemas/ e tire o "#" das 3 linhas abaixo.
+# imagem:
+#   src: /imagens/problemas/tratamento-de-dados-de-sensores.jpg
+#   alt: Descreva o que aparece na imagem.
+data: 2025-01-01
+---
+
+## O problema
+
+No Bebedouro Inteligente, o ESP32-C3 precisa ler os sensores do equipamento e
+usar essas leituras para controlar o funcionamento e servir a água no copo de
+quem está usando. Para isso, os dados que chegam dos sensores precisam ser
+controlados e manipulados antes de virar uma decisão do sistema.
+
+{/* TODO(Paulo): quais sensores o bebedouro usa e o que cada um mede (ex.: presença do copo, quantidade de água)? */}
+
+## Por que acontece
+
+Um sensor não entrega "o copo está aqui" ou "saíram 200 ml". Ele entrega um
+valor elétrico bruto, que o microcontrolador converte em número. Esse número:
+
+- **oscila** mesmo quando nada muda, por causa de ruído elétrico e
+  interferência;
+- **precisa de conversão e calibração** para virar uma unidade útil;
+- **chega o tempo todo**, enquanto o microcontrolador também cuida de outras
+  tarefas, como a comunicação com o app.
+
+Se o sistema reage a cada leitura isolada, ele toma decisões erradas com base
+em ruído.
+
+## Como resolvi
+
+{/* TODO(Paulo): como você tratou as leituras? Ex.: média de várias leituras, calibração, limites mínimo e máximo, intervalo entre leituras. O que o ESP32 faz com o valor final? */}
+
+## O que aprendi
+
+{/* TODO(Paulo): o que você aprendeu trabalhando com sensores e o que faria diferente. */}

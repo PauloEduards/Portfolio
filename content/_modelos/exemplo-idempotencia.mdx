@@ -1,0 +1,103 @@
+---
+# EXEMPLO PREENCHIDO de problema, só para referência. O site ignora a pasta
+# _modelos. Para publicar, mova para content/problemas/idempotencia.mdx.
+slug: idempotencia
+conceito: Idempotência
+area: backend
+resumo: Quando a mesma requisição chega duas vezes (por retry, clique duplo ou falha de rede), a ação não pode acontecer duas vezes.
+status: estudando
+data: 2026-12-09
+---
+
+## O problema
+
+Uma requisição que **muda algo** no sistema (criar um pedido, cobrar um cartão,
+registrar uma candidatura) chega ao servidor mais de uma vez. Se o servidor
+processar cada cópia como se fosse nova, o efeito se repete: dois pedidos, duas
+cobranças, dois registros iguais.
+
+Uma operação é **idempotente** quando executá-la uma vez ou várias vezes deixa o
+sistema no mesmo estado. O objetivo é tornar idempotentes as operações que não
+são idempotentes por natureza.
+
+## Por que acontece
+
+- **A rede não é confiável.** O cliente envia a requisição e não recebe
+  resposta (timeout). Ele não tem como saber se a requisição se perdeu no
+  caminho _ou_ se o servidor processou tudo e só a resposta se perdeu. A única
+  forma segura de recuperar é tentar de novo, e aí a operação pode ser
+  executada duas vezes.
+- **Retries automáticos.** Bibliotecas HTTP, load balancers e SDKs costumam
+  repetir requisições que falharam sem que o código da aplicação perceba.
+- **Usuários.** Clique duplo no botão "Enviar", botão "voltar" seguido de
+  reenvio do formulário, aba recarregada.
+- **Filas de mensagens.** A maioria entrega cada mensagem _pelo menos uma vez_
+  (at-least-once). O consumidor pode receber a mesma mensagem de novo se cair
+  antes de confirmar o processamento.
+
+Pela especificação do HTTP (RFC 9110), `GET`, `PUT` e `DELETE` já são
+idempotentes. `POST` e `PATCH` não são, e é neles que o problema aparece.
+
+## Como resolvi
+
+A solução que estou estudando é a **chave de idempotência**
+(_idempotency key_), usada por APIs de pagamento como a do Stripe e descrita
+num rascunho da IETF para o cabeçalho `Idempotency-Key`:
+
+1. O **cliente** gera um identificador único (ex.: um UUID v4) para cada
+   operação lógica e o envia no cabeçalho `Idempotency-Key`. Num retry da
+   _mesma_ operação, ele reenvia a _mesma_ chave.
+2. O **servidor**, antes de executar a operação, tenta gravar a chave numa
+   tabela com restrição de unicidade. A gravação é atômica: se duas cópias
+   chegarem ao mesmo tempo, só uma consegue inserir.
+3. Quem inseriu a chave executa a operação e guarda a resposta junto da chave.
+4. Quem encontrou a chave já gravada **não executa nada de novo**:
+   - se a resposta já foi guardada, devolve a mesma resposta da primeira vez;
+   - se ainda está em processamento, responde `409 Conflict`;
+   - se a chave é a mesma mas o corpo da requisição é diferente, responde
+     `422 Unprocessable Content` (a chave foi reutilizada por engano).
+5. As chaves expiram depois de um tempo (ex.: 24 horas) para a tabela não
+   crescer para sempre.
+
+Um esboço com PostgreSQL:
+
+```sql
+CREATE TABLE chaves_idempotencia (
+  chave       TEXT PRIMARY KEY,
+  hash_corpo  TEXT NOT NULL,
+  status_http INTEGER,  -- NULL enquanto a operação está em andamento
+  resposta    JSONB,
+  criada_em   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
+
+```ts
+// ON CONFLICT DO NOTHING: se a chave já existe, nenhuma linha é inserida.
+const inserida = await db.query(
+  `INSERT INTO chaves_idempotencia (chave, hash_corpo)
+   VALUES ($1, $2)
+   ON CONFLICT (chave) DO NOTHING`,
+  [chave, hashDoCorpo]
+);
+
+if (inserida.rowCount === 0) {
+  const existente = await buscarChave(chave);
+  if (existente.hash_corpo !== hashDoCorpo) return responder(422);
+  if (existente.status_http === null) return responder(409);
+  // Repete a resposta original sem executar a operação de novo.
+  return responder(existente.status_http, existente.resposta);
+}
+
+const pedido = await criarPedido(dados);
+await salvarResposta(chave, 201, pedido);
+return responder(201, pedido);
+```
+
+Um cuidado: se o servidor cair entre `criarPedido` e `salvarResposta`, a chave
+fica presa como "em andamento". Para evitar isso, dá para gravar o pedido e a
+resposta na mesma transação do banco, ou tratar chaves "em andamento" muito
+antigas como abandonadas.
+
+## O que aprendi
+
+{/* Aqui entraria o que você aprendeu, com suas palavras. */}

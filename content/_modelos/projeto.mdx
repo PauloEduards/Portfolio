@@ -1,0 +1,89 @@
+---
+# MODELO DE PROJETO. O site ignora a pasta _modelos.
+# Para criar um projeto novo:
+#   1. Copie este arquivo para content/projetos/<slug>.mdx
+#   2. Preencha os campos abaixo e o texto de cada seção.
+#   3. Rode "npm run dev" e abra /projetos/<slug>.
+
+# Identificador na URL. Igual ao nome do arquivo, em kebab-case (sem acentos).
+slug: nome-do-projeto
+
+titulo: Nome do projeto
+
+# Uma ou duas frases sobre o que o projeto faz.
+resumo: O que o projeto faz e para quem.
+
+# Slugs dos problemas que este projeto resolve (pelo menos um).
+# Cada slug precisa existir em content/problemas/<slug>.mdx,
+# senão o build falha dizendo qual slug está errado.
+problemas:
+  - idempotencia
+
+# Tecnologias usadas. Pode ficar [] enquanto o projeto está planejado.
+stack:
+  - Next.js
+  - PostgreSQL
+
+# Uma de: concluido | em-andamento | planejado
+status: em-andamento
+
+# Opcionais: apague a linha se não tiver. Precisam ser URLs completas.
+repo: https://github.com/usuario/repositorio
+demo: https://exemplo.com
+
+# Opcional: imagem de capa. Aparece no card, no topo da página e na prévia
+# quando o link é compartilhado. O "src" é o caminho a partir de public/.
+# "alt" descreve a imagem para leitores de tela (obrigatório se houver imagem).
+# Se o arquivo não existir em public/, o build falha avisando.
+# Para usar: salve em public/imagens/projetos/ e tire o "#" das 3 linhas abaixo.
+# imagem:
+#   src: /imagens/projetos/nome-do-projeto.jpg
+#   alt: Descreva o que aparece na imagem.
+
+# Data no formato AAAA-MM-DD. Os itens mais recentes aparecem primeiro.
+data: 2026-01-01
+---
+
+{/*
+  CORPO DO ARQUIVO
+  Cada seção começa com um título "## " com o nome EXATO abaixo.
+  A página sempre mostra as seções nesta ordem, não importa a ordem aqui.
+  Seção que não existir (ou só tiver comentários) aparece como "em construção".
+  Título com nome diferente faz o build falhar, para pegar erros de digitação.
+
+  Seções que você escreve:
+    ## Decisões técnicas
+    ## O que deu errado
+    ## Como usei IA
+    ## Próximos passos
+
+  Seções montadas pelo site (o texto em MDX é opcional e aparece antes):
+    ## Resumo                 -> mostra o "resumo" do frontmatter (ou o texto daqui, se houver)
+    ## Soluções desenvolvidas -> lista os problemas de "problemas"
+    ## Stack e por quê        -> mostra a "stack"; escreva aqui o porquê
+    ## Links                  -> mostra "repo" e "demo"
+*/}
+
+## Soluções desenvolvidas
+
+Como cada problema apareceu neste projeto.
+
+## Stack e por quê
+
+Por que você escolheu cada tecnologia.
+
+## Decisões técnicas
+
+Escolhas importantes e o motivo de cada uma.
+
+## O que deu errado
+
+O que não saiu como planejado e como você corrigiu.
+
+## Como usei IA
+
+Onde a IA ajudou, onde atrapalhou e o que você revisou.
+
+## Próximos passos
+
+O que ainda falta fazer.

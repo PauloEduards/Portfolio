@@ -1,0 +1,73 @@
+---
+# MODELO DE PROBLEMA. O site ignora a pasta _modelos.
+# Para criar um problema novo:
+#   1. Copie este arquivo para content/problemas/<slug>.mdx
+#   2. Preencha os campos abaixo e o texto de cada seção.
+#   3. Rode "npm run dev" e abra /problemas/<slug>.
+
+# Identificador na URL. Igual ao nome do arquivo, em kebab-case (sem acentos).
+slug: nome-do-problema
+
+# Nome do conceito como ele aparece no site.
+conceito: Nome do conceito
+
+# Uma de: backend | frontend | embarcados | infra
+area: backend
+
+# Uma frase, até 160 caracteres: o problema em linguagem simples.
+resumo: O que dá errado, dito de forma que qualquer pessoa entenda.
+
+# Uma de: resolvido | estudando
+status: estudando
+
+# Opcional: imagem de capa. Aparece no card, no topo da página e na prévia
+# quando o link é compartilhado. O "src" é o caminho a partir de public/.
+# "alt" descreve a imagem para leitores de tela (obrigatório se houver imagem).
+# Se o arquivo não existir em public/, o build falha avisando.
+# Para usar: salve em public/imagens/problemas/ e tire o "#" das 3 linhas abaixo.
+# imagem:
+#   src: /imagens/problemas/nome-do-problema.jpg
+#   alt: Descreva o que aparece na imagem.
+
+# Data no formato AAAA-MM-DD. Os itens mais recentes aparecem primeiro.
+data: 2026-01-01
+---
+
+{/*
+  CORPO DO ARQUIVO
+  Cada seção começa com um título "## " com o nome EXATO abaixo.
+  A página sempre mostra as seções nesta ordem, não importa a ordem aqui.
+  Seção que não existir (ou só tiver comentários) aparece como "em construção".
+  Título com nome diferente faz o build falhar, para pegar erros de digitação.
+  Dentro de uma seção, use ### para subtítulos.
+
+  Seções que você escreve:
+    ## O problema
+    ## Por que acontece
+    ## Como resolvi
+    ## O que aprendi
+
+  Seções montadas pelo site (o texto em MDX é opcional e aparece antes):
+    ## Demonstração   -> espaço reservado para uma demo interativa
+    ## Onde apliquei  -> lista os projetos que citam este problema
+*/}
+
+## O problema
+
+O que acontece de errado, do ponto de vista de quem usa o sistema.
+
+## Por que acontece
+
+A causa técnica. Por que o problema aparece?
+
+## Como resolvi
+
+A solução que você aplicou. Blocos de código funcionam assim:
+
+```ts
+const exemplo = "código";
+```
+
+## O que aprendi
+
+O que você aprendeu e faria diferente da próxima vez.

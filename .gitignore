@@ -23,3 +23,5 @@ next-env.d.ts
 # Sistema operacional e editor
 .DS_Store
 Thumbs.db
+# brainstorming visual companion
+.superpowers/

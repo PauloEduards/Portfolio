@@ -21,8 +21,9 @@ type NavItem = {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { label: "Início", href: "/" },
-  { label: "Projetos", href: "/projects" },
-  { label: "Sobre", href: "/about" },
+  { label: "Soluções", href: "/problemas" },
+  { label: "Projetos", href: "/projetos" },
+  { label: "Sobre", href: "/sobre" },
 ];
 
 function useIsMounted(): boolean {

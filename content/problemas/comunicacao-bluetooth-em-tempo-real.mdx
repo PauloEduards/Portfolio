@@ -1,0 +1,42 @@
+---
+slug: comunicacao-bluetooth-em-tempo-real
+conceito: Comunicação Bluetooth em tempo real
+area: embarcados
+resumo: Manter um app de celular e um microcontrolador conversando via Bluetooth, para que uma mudança feita no app chegue na hora ao equipamento.
+status: resolvido
+# Imagem (opcional): salve o arquivo em public/imagens/problemas/ e tire o "#" das 3 linhas abaixo.
+# imagem:
+#   src: /imagens/problemas/comunicacao-bluetooth-em-tempo-real.jpg
+#   alt: Descreva o que aparece na imagem.
+data: 2025-01-01
+---
+
+## O problema
+
+O Bebedouro Inteligente é configurado por um app em React Native, e quem
+executa tudo é um ESP32-C3. A comunicação entre os dois precisa ser
+instantânea: o que a pessoa configura no app tem que chegar ao bebedouro na
+hora, sem atraso e sem se perder no caminho.
+
+## Por que acontece
+
+- **O ESP32-C3 só tem Bluetooth Low Energy (BLE).** No BLE, os dados não
+  correm como num "cabo": o dispositivo expõe _serviços_ e _características_,
+  e o app precisa se conectar, encontrar a característica certa e ler ou
+  escrever nela.
+- **Perguntar o tempo todo não é tempo real.** Se o app fica lendo o valor em
+  intervalos (polling), sempre existe um atraso e gasto extra de bateria. Para
+  receber mudanças na hora, o app precisa se inscrever em _notificações_ da
+  característica.
+- **A conexão cai.** O celular se afasta, o app vai para segundo plano, o
+  bebedouro reinicia. O sistema precisa se reconectar sem perder o estado.
+- **As mensagens são pequenas.** Cada pacote BLE carrega poucos bytes, então
+  os dados precisam ser enviados num formato enxuto.
+
+## Como resolvi
+
+{/* TODO(Paulo): como você fez a comunicação? Ex.: qual biblioteca usou no React Native, que dados o app envia e recebe, se usou notificações, como tratou a reconexão. */}
+
+## O que aprendi
+
+{/* TODO(Paulo): o que você aprendeu com Bluetooth e comunicação entre app e hardware. */}
