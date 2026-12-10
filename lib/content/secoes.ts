@@ -20,6 +20,7 @@ export type DefinicaoSecao = {
 export const SECOES_PROBLEMA = [
   { id: "o-problema", titulo: "O problema", gerada: false },
   { id: "por-que-acontece", titulo: "Por que acontece", gerada: false },
+  { id: "o-que-aprendi", titulo: "O que aprendi", gerada: false },
   { id: "como-resolvi", titulo: "Como resolvi", gerada: false },
   { id: "demonstracao", titulo: "Demonstração", gerada: true },
   { id: "onde-apliquei", titulo: "Onde apliquei", gerada: true },
@@ -28,11 +29,7 @@ export const SECOES_PROBLEMA = [
 
 export const SECOES_PROJETO = [
   { id: "resumo", titulo: "Resumo", gerada: true },
-  {
-    id: "solucoes-desenvolvidas",
-    titulo: "Soluções desenvolvidas",
-    gerada: true,
-  },
+  { id: "solucoes-desenvolvidas", titulo: "Soluções desenvolvidas", gerada: true },
   { id: "stack-e-por-que", titulo: "Stack e por quê", gerada: true },
   { id: "decisoes-tecnicas", titulo: "Decisões técnicas", gerada: false },
   { id: "o-que-deu-errado", titulo: "O que deu errado", gerada: false },
